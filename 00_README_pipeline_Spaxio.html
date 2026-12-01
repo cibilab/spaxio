@@ -370,13 +370,15 @@ measure which cell types sit next to which.</p>
 <ul>
 <li>Download <strong>Loupe Browser 8</strong> (or later) on your laptop
 if you don’t have it: <a href="https://www.10xgenomics.com/support/software/loupe-browser/downloads" class="uri">https://www.10xgenomics.com/support/software/loupe-browser/downloads</a></li>
-<li>The <code>.cloupe</code> file is large — download it at the
-<strong>start</strong> of the session, not when you need it.</li>
+<li>The <code>.cloupe</code> files are large (about 10 minutes on Wi-Fi,
+faster on a wired connection) so download them at the
+<strong>start</strong> of the session (step 0.2 below), while the
+PowerPoint slides are presented, not when you need them.</li>
 </ul>
 </div>
-<div id="create-your-your-working-directory-of-the-workshop-repository-on-ifb-cluster" class="section level3">
-<h3>0.1. Create your your working directory of the workshop repository
-on IFB cluster:</h3>
+<div id="create-your-working-directory-of-the-workshop-repository-on-ifb-cluster" class="section level3">
+<h3>0.1. Create your working directory of the workshop repository on IFB
+cluster:</h3>
 <p>Acces to ondemand IFB cluster <a href="https://ondemand.cluster.france-bioinformatique.fr" class="uri">https://ondemand.cluster.france-bioinformatique.fr</a></p>
 <div id="acces-jupyterlab-in-ondemand-ifb-cluster" class="section level4">
 <h4>Acces JupyterLab in ondemand IFB cluster</h4>
@@ -401,6 +403,11 @@ cd &lt;your_name&gt;_training</code></pre>
 <div id="copy-the-shared-.cloupe-file-to-your-folder-locally-on-your-laptop" class="section level3">
 <h3>0.2. copy the shared .cloupe file to your folder LOCALLY on your
 laptop:</h3>
+<p>The <code>loupe_files</code> folder contains two <code>.cloupe</code>
+files: the <strong>8 µm</strong> file and the <strong>segmented</strong>
+file (native 10x segmentation). You will use the <strong>8 µm
+file</strong> to draw your region and export the CSV (Protocol A). The
+segmented file is optional: it only lets you see cell boundaries.</p>
 <div id="open-terminal-software-in-your-laptop" class="section level4">
 <h4>Open terminal software in your laptop</h4>
 <pre class="shell"><code>scp -r &lt;username&gt;@core.cluster.france-bioinformatique.fr:/shared/projects/tp_2640_amu_spatial_transcriptomics_184415/inputs/MLL_LEUK_s1/loupe_files &lt;your_folder_in_your_laptop&gt;</code></pre>
@@ -446,7 +453,7 @@ click-buttons on IFB dashboard directly (can be slower).</p>
 </tr>
 <tr class="even">
 <td><strong>00a</strong></td>
-<td><code>00_segmentation.ipynb</code></td>
+<td><code>00_segmentation_bin2cell.ipynb</code></td>
 <td>Python / bin2cell</td>
 <td>Segment your region: 2 µm squares → cells</td>
 </tr>
@@ -495,22 +502,31 @@ main path.</em></p>
 <div id="protocol-a-explore-the-slide-in-loupe-before-any-code" class="section level2">
 <h2>Protocol A — Explore the slide in Loupe (before any code)</h2>
 <p>See <a href="A_Loupe_exploration.html">Protocol A</a> . In short:
-open the <code>.cloupe</code>, look at the H&amp;E under the bins, read
-the Space Ranger clusters, colour by marker genes (<em>Pf4</em>,
-<em>Hba-a1</em>, <em>Mpo</em>, <em>Cd79a</em>, <em>Hoxa9</em>,
-<em>Meis1</em>, <em>Sparc</em>), t hen <strong>draw your region</strong>
-with the lasso and export it as <code>loupe_roi_8um.csv</code>.</p>
-<p><strong>Region size: aim for 250–600 µm across.</strong> Smaller →
+open the <strong>8 µm</strong> <code>.cloupe</code> file, look at the
+H&amp;E under the bins, read the Space Ranger clusters, colour by marker
+genes (<em>Pf4</em>, <em>Hba-a1</em>, <em>Mpo</em>, <em>Cd79a</em>,
+<em>Hoxa9</em>, <em>Meis1</em>, <em>Sparc</em>), then <strong>draw your
+region</strong> with the rectangular selection tool and export it as
+<code>loupe_roi_8um.csv</code>.</p>
+<blockquote>
+<p><strong>Use the 8 µm file for the CSV export.</strong> The segmented
+file shows cell boundaries, but it is the 10x segmentation, not the
+bin2cell result you will compute in step 00a.</p>
+</blockquote>
+<p><strong>Region size: draw a compact rectangle of about 2,500 barcodes
+(about 400 µm across).</strong> Loupe does not show the side length, but
+the <em>Save Barcodes</em> window shows the number of barcodes selected
+(one barcode = one 8 µm bin): stay between 1,000 and 5,500. Too small →
 the H&amp;E is too small for StarDist’s 1024-pixel blocks and
-segmentation errors out. Larger → segmentation slows down. Target
+segmentation errors out. Too large → segmentation slows down. Target
 cluster-well-delimited regions: they are richer in barcodes, better to
 visualise the segmentation.</p>
 <hr />
 </div>
 <div id="step-00a-segmentation-region-cells" class="section level2">
 <h2>Step 00a — Segmentation (region → cells)</h2>
-<p><strong>File:</strong> <code>00_segmentation.ipynb</code> · Python,
-bin2cell + StarDist</p>
+<p><strong>File:</strong> <code>00_segmentation_bin2cell.ipynb</code> ·
+Python, bin2cell + StarDist</p>
 <p>Go into you own training repertory training-spaxio-visium-hd (path
 /shared/projects/tp_2640_amu_spatial_transcriptomics_184415/<your_name>_training&gt;/training-spaxio-visium-hd
 )</p>
